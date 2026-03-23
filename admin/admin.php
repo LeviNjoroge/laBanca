@@ -15,7 +15,7 @@ if (isset($_POST['reset_password'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LaBanca</title>
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
     <div class="content">
@@ -102,5 +102,6 @@ if (isset($_POST['reset_password'])) {
     </script>
 </body>
 <?php
-include("$_SERVER[DOCUMENT_ROOT]/components/footer.php");
+// include("$_SERVER[DOCUMENT_ROOT]/labanca/components/footer.php");
+include("../components/footer.php");
 ?>

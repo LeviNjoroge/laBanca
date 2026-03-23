@@ -12,6 +12,8 @@
             padding: 2rem 0;
             font-family: 'Inter', sans-serif;
             background-color: rgba(204, 203, 203, 1);
+            /* position: relative;
+            margin-bottom: 0; */
         }
 
         .footer-content {

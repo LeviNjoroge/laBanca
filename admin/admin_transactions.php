@@ -56,5 +56,6 @@ include("admin_header.php");
 </html>
 
 <?php
-include("$_SERVER[DOCUMENT_ROOT]/components/footer.php");
+// include("$_SERVER[DOCUMENT_ROOT]/components/footer.php");
+include("../components/footer.php");
 ?>

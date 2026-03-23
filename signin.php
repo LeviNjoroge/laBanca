@@ -18,7 +18,7 @@ if(isset($_POST["signin"])){
         $user_password = $user["password"];
         $_SESSION['first_name'] = $user["first_name"];
         $_SESSION['last_name'] = $user["last_name"];
-        // $_SESSION['id'] = $user["id"]; 
+        $_SESSION['id'] = $user["id"]; ///////// 
         $_SESSION['id_no'] = $user["national_id_no"];
         $_SESSION['date_of_birth'] = $user["date_of_birth"];
         $_SESSION['surname'] = $user["surname"];
@@ -32,7 +32,7 @@ if(isset($_POST["signin"])){
         if (password_verify($password, $user_password)) {
             $error = "login successful!";
             if ($user_username == 'admin') {
-                header("Location: /admin/admin.php");
+                header("Location: admin/admin.php");
             }
             else {
                 header("Location: index.php");

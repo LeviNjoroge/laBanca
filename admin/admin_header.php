@@ -2,7 +2,7 @@
 session_start();
 include("../database.php");
 if (empty($_SESSION['id'])) {
-    header("Location: /signin.php");
+    header("Location: ../signin.php");
 }
 $user_profile_picture = $_SESSION['profile_picture'];
 
@@ -19,8 +19,8 @@ $user_profile_picture = $_SESSION['profile_picture'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/styles.css">
-    <link rel="shortcut icon" href="/images/icon.png" type="image/png">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="shortcut icon" href="../images/icon.png" type="image/png">
     <style>
         body{
             margin: 0;
@@ -74,7 +74,7 @@ $user_profile_picture = $_SESSION['profile_picture'];
 <body>
     <header>
         <nav>
-            <a href="/profile.php" id="nav-profile"><img src="<?php echo "/profile_picture_images/".$user_profile_picture?>" id="img_profile_pic"> <?php echo $_SESSION["username"]?> </a>
+            <a href="/profile.php" id="nav-profile"><img src="<?php echo "../profile_picture_images/".$user_profile_picture?>" id="img_profile_pic"> <?php echo $_SESSION["username"]?> </a>
             <a href="admin.php" id="nav-links">Home</a>
             <a href="admin_transactions.php" id="nav-links">Money Transactions</a>
             <a href="admin_reviews.php" id="nav-links">Reviews</a>

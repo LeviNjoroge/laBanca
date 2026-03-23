@@ -178,7 +178,7 @@ if (isset($_POST['submit_changes'])) {
     <div class="change_details">
         <h3>Edit Personal Information:</h3>
         <form action="" method="post" enctype="multipart/form-data">
-            <img src="<?php echo "/profile_picture_images/".$user_profile_picture?>" alt="Profile Picture NOT Found" id="profile_picture_img"> <br>
+            <img src="<?php echo "../profile_picture_images/".$user_profile_picture?>" alt="Profile Picture NOT Found" id="profile_picture_img"> <br>
             <label for="profile_picture">Change/Add Profile Picture: </label>  
             <input type="file" name="profile_picture" id="profile_picture" accept=".jpg, .png, .jpeg" style="border-bottom: none; width:auto">
             <input type="submit" value="Change Profile Picture" name="change_profile_pic" style="border-bottom: none; width:auto; background-color: rgba(0,0,0,0.1); "> <br>
@@ -233,5 +233,6 @@ if (isset($_POST['submit_changes'])) {
 </html>
 
 <?php
-include("$_SERVER[DOCUMENT_ROOT]/components/footer.php");
+// include("$_SERVER[DOCUMENT_ROOT]/components/footer.php");
+include("../components/footer.php");
 ?>
