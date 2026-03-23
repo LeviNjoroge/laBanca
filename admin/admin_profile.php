@@ -43,7 +43,7 @@ if (isset($_POST["change_profile_pic"])) {
             } else{
                 $current_file_location = $file['tmp_name'];
                 $new_file_name = $user_id .".". $file_extextension;
-                $new_file_location = "profile_picture_images/" . $new_file_name;
+                $new_file_location = "../profile_picture_images/" . $new_file_name;
                 // file_
                 move_uploaded_file($current_file_location, $new_file_location);
                 try { // updating file name in dtb
