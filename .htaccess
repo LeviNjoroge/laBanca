@@ -1,0 +1,5 @@
+# Apache only: files that visitors never need
+RedirectMatch 404 (?i)/(tools|tests|\.git)(/|$)
+<FilesMatch "(?i)(\.sql|\.md|^database.*\.php|^\.gitignore)$">
+    Require all denied
+</FilesMatch>
