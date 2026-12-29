@@ -7,15 +7,10 @@ This page will host the following:
     recent transactons
 */
 
-// if(isset($_COOKIE['user_id'])){
-//     $_SESSION['id'] = $_COOKIE['user_id'];
-// }
-
-include("components/header.php");
-$first_name= $_SESSION['first_name'];
-$last_name= $_SESSION['last_name'];
+require "api.php";
+$user = require_login();
+$transactions = db_all("SELECT * FROM transactions WHERE user_id = ? ORDER BY time DESC, transaction_id DESC LIMIT 25", [(string)$user['id']]);
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,15 +18,18 @@ $last_name= $_SESSION['last_name'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LaBanca</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="shortcut icon" href="images/icon.png" type="image/png">
 </head>
 <body>
+    <?php include "components/header.php"; ?>
     <div class="content">
-        <h1>Hi <?php echo $first_name?>!</h1>
+        <?php show_flash() ?>
+        <h1>Hi <?php echo e($user["first_name"]) ?>!</h1>
         <div class="acc_summary">
             <h3>Here is a summary of your account...</h3>
-            <p>Your account number is: <span style="font-size:larger;font-weight: bold;"> USER_<?php echo $_SESSION['id']; ?></span></p>
-            <p title="if not updated, please log in again!">
-                Your current balance is:  <span style="font-size:larger;font-weight: bold;"><?php echo number_format(check_balance($_SESSION['id']),2); ?></span>
+            <p>Your account number is: <span style="font-size:larger;font-weight: bold;"> USER_<?php echo e($user['id']) ?></span></p>
+            <p>
+                Your current balance is:  <span style="font-size:larger;font-weight: bold;"><?php echo number_format(check_balance($user['id']),2); ?></span>
             </p>
             <!-- <h3 style="border-bottom: 2px solid gray;">Here are your recent transactions:</h3> -->
              <div class="table_wrap">
@@ -48,31 +46,21 @@ $last_name= $_SESSION['last_name'];
                     </tr>
                 </thead>
                 <tbody>
-                        <?php
-                            $query_get_transactions = "SELECT * FROM transactions WHERE user_id = {$_SESSION['id']} ORDER BY time DESC LIMIT 25";
-                            $results = mysqli_query($conn, $query_get_transactions);
-                            if (mysqli_num_rows($results) > 0) {
-                                while($transaction = mysqli_fetch_assoc($results)){
-                                    echo "<tr>";
-                                    echo "<td>TX_{$transaction['transaction_id']}</td>";
-                                    echo "<td>{$transaction['time']}</td>";
-                                    echo "<td>{$transaction['message']}</td>";
-                                    // echo "<td>transaction['balance']</td>";
-                                    echo "</tr>";
-                                }
-                            } else {
-                                echo "<td>N/A</td>";
-                                echo "<td>N/A</td>";
-                                echo "<td>N/A</td>";
-                            }
-                    ?>
+                    <?php foreach ($transactions as $transaction) { ?>
+                        <tr>
+                            <td data-label="Transaction ID">TX_<?php echo e($transaction['transaction_id']) ?></td>
+                            <td data-label="Time"><?php echo e($transaction['time']) ?></td>
+                            <td data-label="Transaction"><?php echo e($transaction['message']) ?></td>
+                        </tr>
+                    <?php } ?>
+                    <?php if (!$transactions) { ?>
+                        <tr><td colspan="3">No transactions yet.</td></tr>
+                    <?php } ?>
                 </tbody>
             </table>
             </div>
         </div>
     </div>
+    <?php include "components/footer.php"; ?>
 </body>
 </html>
-<?php
-include("components/footer.php");
-?>

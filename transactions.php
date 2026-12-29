@@ -1,27 +1,19 @@
 <?php
-include("components/header.php");
-$user_email = $_SESSION["email"];
-$user_phone = $_SESSION["phone"];
-$balance = $_SESSION["balance"];
+require "api.php";
+$user = require_login();
 
 if (isset($_POST['deposit_cash'])) {
-    $deposit_amount = filter_input(INPUT_POST, 'deposit', FILTER_VALIDATE_INT);
-    deposit_cash($_SESSION['id'], $deposit_amount);
+    $result = deposit_cash($user['id'], post('deposit'));
+} elseif (isset($_POST['withdraw_cash'])) {
+    $result = withdraw_cash($user['id'], post('withdraw'));
+} elseif (isset($_POST['transfer_cash'])) {
+    $result = transfer_cash($user['id'], post('to'), post('transfer'));
 }
-
-if (isset($_POST['withdraw_cash'])) {
-    $withdrawal_amount = filter_input(INPUT_POST, 'withdraw', FILTER_VALIDATE_INT);
-    withdraw_cash($_SESSION['id'], $withdrawal_amount);
+if (isset($result)) {
+    flash($result['message'], $result['ok']);
+    redirect('transactions.php'); // refreshing the page cannot repeat the payment
 }
-
-if (isset($_POST['transfer_cash'])) {
-    $recipient = filter_input(INPUT_POST, 'to', FILTER_VALIDATE_INT);
-    $transfer_amount = filter_input(INPUT_POST, 'transfer', FILTER_VALIDATE_INT);
-    transfer_cash($_SESSION['id'],$recipient, $transfer_amount);
-}
-
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,10 +21,14 @@ if (isset($_POST['transfer_cash'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LaBanca: Money Transfer</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="shortcut icon" href="images/icon.png" type="image/png">
 </head>
 <body>
+    <?php include "components/header.php"; ?>
     <div class="transactions content">
         <h1>Transactions</h1>
+        <?php show_flash() ?>
+        <p>Your current balance is: <strong><?php echo number_format(check_balance($user["id"]), 2) ?></strong></p>
         <div class="dialog_buttons">
             <button id="deposit_btn" onclick="openDialog('deposit_dialog')">
                 <img src="images/deposit.png" alt="Deposit" width="70px" height="70px">
@@ -55,10 +51,11 @@ if (isset($_POST['transfer_cash'])) {
         <dialog id="deposit_dialog">
             <div class="form_wrapper">
                 <form action="" method="post" class="transaction-form">
+                    <?php echo csrf_field() ?>
                     <h3>Deposit Cash</h3>
-                    <label for="amount">Enter amount to deposit: </label>
-                    <input type="number" name="deposit" id="deposit"> <br>
-                    <input type="submit" value="Deposit Cash" name="deposit_cash" id="cash">
+                    <label for="deposit">Enter amount to deposit: </label>
+                    <input type="number" name="deposit" id="deposit" min="1" step="1" required> <br>
+                    <input type="submit" value="Deposit Cash" name="deposit_cash" class="cash">
                     <button onclick="closeDialog()" class="close-btn" type="button">Cancel</button>
                 </form>
             </div>
@@ -67,10 +64,11 @@ if (isset($_POST['transfer_cash'])) {
         <dialog id="withdraw_dialog">
             <div class="form_wrapper">
                 <form action="" method="post" class="transaction-form">
+                    <?php echo csrf_field() ?>
                     <h3>Withdraw Cash</h3>
-                    <label for="amount">Enter amount to withdraw: </label>
-                    <input type="number" name="withdraw" id="withdraw"> <br>
-                    <input type="submit" value="Withdraw Cash" name="withdraw_cash" id="cash">
+                    <label for="withdraw">Enter amount to withdraw: </label>
+                    <input type="number" name="withdraw" id="withdraw" min="1" step="1" required> <br>
+                    <input type="submit" value="Withdraw Cash" name="withdraw_cash" class="cash">
                     <button onclick="closeDialog()" class="close-btn" type="button">Cancel</button>
                 </form>
             </div>
@@ -79,12 +77,13 @@ if (isset($_POST['transfer_cash'])) {
         <dialog id="transfer_dialog">
             <div class="form_wrapper">
                 <form action="" method="post" class="transaction-form">
+                    <?php echo csrf_field() ?>
                     <h3>Transfer Cash</h3>
-                    <label for="to">Enter user_id of the recipient: </label>
-                    <input type="number" name="to" id="to"> <br>
-                    <label for="amount">Enter amount to Transfer: </label>
-                    <input type="number" name="transfer" id="transfer"> <br>
-                    <input type="submit" value="Transfer Cash" name="transfer_cash" id="cash">
+                    <label for="to">Enter the recipient's account number (the digits after USER_): </label>
+                    <input type="number" name="to" id="to" min="1" step="1" required> <br>
+                    <label for="transfer">Enter amount to Transfer: </label>
+                    <input type="number" name="transfer" id="transfer" min="1" step="1" required> <br>
+                    <input type="submit" value="Transfer Cash" name="transfer_cash" class="cash">
                     <button onclick="closeDialog()" class="close-btn" type="button">Cancel</button>
                 </form>
             </div>
@@ -117,8 +116,6 @@ if (isset($_POST['transfer_cash'])) {
     <div class="footnotes" style="font-size: xx-small;">
         images used as icons on this page are from <a href="https://www.flaticon.com/free-icons/">Transaction icons created by Freepik - Flaticon</a>
     </div>
+    <?php include "components/footer.php"; ?>
 </body>
 </html>
-<?php
-include("components/footer.php");
-?>

@@ -48,7 +48,7 @@ hr{
     font-weight: bold;
 }
 
-#logout{
+.logout{
     margin-right: 10px;
     background-color: rgb(255, 0, 0);
     color: aliceblue;
@@ -146,7 +146,7 @@ hr{
 .transactions{
 
     .transaction-form{
-        #cash{
+        .cash{
             margin-top: 10px;
             margin-bottom: 10px;
             border: 1px solid rgb(128, 128, 128);
@@ -222,3 +222,175 @@ dialog::backdrop{
     color: rgb(121, 49, 49);
 }
 
+
+
+.notice{
+    border: 1px solid gray;
+    border-left: 5px solid rgb(67, 67, 67);
+    border-radius: 5px;
+    background-color: rgb(241, 241, 241);
+    padding: 10px;
+    margin-right: 20px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.notice-error{
+    border-left-color: rgb(180, 0, 0);
+}
+
+/* eleven columns: smaller text keeps the balance in view on a laptop */
+.show_records.many_columns{
+    font-size: 12px;
+
+    th{
+        font-size: inherit;
+    }
+
+    th, td{
+        padding: 5px 4px;
+    }
+}
+
+.search{
+    margin-bottom: 15px;
+}
+
+.submit-search{
+    border: 1px solid gray;
+    border-radius: 5px;
+    background-color: rgba(172, 172, 172, 0.594);
+    font-weight: bold;
+    width: auto;
+}
+
+input[type="submit"], button{
+    cursor: pointer;
+}
+
+/* small screens */
+@media (max-width: 700px){
+    .form-container{
+        margin: 10px;
+        width: auto;
+        height: auto;
+        padding: 0 15px 15px;
+    }
+
+    .form-container input, .profile_details input, .reset_user_pass input, .search input, dialog input{
+        display: block;
+        box-sizing: border-box;
+        width: 100% !important;
+        margin: 5px 0;
+        padding: 8px 4px;
+        font-size: 16px; /* smaller text makes phones zoom in */
+    }
+
+    .change_details input[type="file"]{
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    hr{
+        width: 100%;
+        margin-right: 0;
+    }
+
+    header nav{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+        padding: 8px 10px;
+    }
+
+    header nav #nav-profile{
+        flex-basis: 100%;
+        margin-right: 0;
+        overflow-wrap: anywhere;
+    }
+
+    header nav .nav-links{
+        margin-right: 0;
+        font-size: 0.85rem;
+    }
+
+    .content{
+        margin: 0 12px;
+    }
+
+    .logout{
+        width: auto;
+        padding: 8px 16px;
+    }
+
+    .show_records.many_columns{
+        font-size: inherit;
+    }
+
+    .contact-form{
+        width: 100%;
+
+        textarea{
+            box-sizing: border-box;
+        }
+    }
+
+    .contact-form .submit-comment{
+        width: auto;
+        padding: 8px 16px;
+    }
+
+    .dialog_buttons{
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        gap: 14px;
+
+        button{
+            box-sizing: border-box;
+            width: 100%;
+            height: auto;
+            margin: 0;
+            box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.35);
+        }
+    }
+
+    dialog{
+        box-sizing: border-box;
+        width: calc(100% - 24px);
+    }
+
+    /* each table row becomes a small card, so nothing scrolls sideways */
+    .table_wrap{
+        overflow: visible;
+        max-height: none;
+    }
+
+    .show_records{
+        display: block;
+        min-width: 0;
+        border-radius: 5px;
+
+        thead tr:last-child, .spacer{
+            display: none;
+        }
+
+        thead, tbody, tr, td, thead th{
+            display: block;
+            min-width: 0;
+            border-left: none;
+            border-right: none;
+        }
+
+        td{
+            overflow-wrap: anywhere;
+            border: none;
+        }
+
+        td[data-label]::before{
+            content: attr(data-label) ": ";
+            font-weight: bold;
+        }
+    }
+}

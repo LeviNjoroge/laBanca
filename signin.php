@@ -1,54 +1,31 @@
 <?php
 
 // sign in page
-include("database.php");
-session_start();
+require "api.php";
 
-if(isset($_POST["signin"])){
-    $username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS);
-    $password = filter_input(INPUT_POST, "password", FILTER_SANITIZE_SPECIAL_CHARS);
+if (isset($_POST["signin"])) {
+    $username = post("username");
+    $password = post_password("password");
 
-    $verify_user = "SELECT * FROM users WHERE username = '$username' OR email_address = '$username'";
+    $matches = db_all("SELECT * FROM users WHERE username = ? OR email_address = ? LIMIT 2", [$username, $username]);
+    $user = count($matches) === 1 ? $matches[0] : null;
 
-    $result = mysqli_query($conn, $verify_user);
+    // check a password even for an unknown user, so the response time gives nothing away
+    $stored_hash = $user ? $user["password"] : password_hash("no such user", PASSWORD_DEFAULT);
 
-    if (mysqli_num_rows($result) > 0) {
-        $user = mysqli_fetch_assoc($result);
-        $_SESSION['username'] = $user_username = $user["username"];
-        $user_password = $user["password"];
-        $_SESSION['first_name'] = $user["first_name"];
-        $_SESSION['last_name'] = $user["last_name"];
-        $_SESSION['id'] = $user["id"]; ///////// 
-        $_SESSION['id_no'] = $user["national_id_no"];
-        $_SESSION['date_of_birth'] = $user["date_of_birth"];
-        $_SESSION['surname'] = $user["surname"];
-        $_SESSION['email'] = $user["email_address"];
-        $_SESSION['phone'] = $user["phone_number"];
-        $_SESSION['balance'] = $user["balance"];
-        $_SESSION['profile_picture'] = $user["profile_picture"] ?? 'default.jpeg';
-        setcookie("user_id", $user["id"], time() + (60*10)); // cookie lasts 10 minutes
-        // $_SESSION['id'] = $_COOKIE['user_id']; 
-        
-        if (password_verify($password, $user_password)) {
-            $error = "login successful!";
-            if ($user_username == 'admin') {
-                header("Location: admin/admin.php");
-            }
-            else {
-                header("Location: index.php");
-            }
+    if (password_verify($password, $stored_hash) && $user) {
+        check_schema($user);
+        if (password_needs_rehash($user["password"], PASSWORD_DEFAULT) && strlen($password) <= 72) {
+            $user["password"] = password_hash($password, PASSWORD_DEFAULT);
+            db_run("UPDATE users SET password = ? WHERE id = ?", [$user["password"], $user["id"]]);
         }
-        else {
-            $error = "Incorrect password!";
-        }
+        start_user_session($user); // only now is anyone signed in
+        redirect($user["is_admin"] ? "admin/admin.php" : "index.php");
     }
-    else {
-        $error = "Incorrect username !";
-    }
+    $error = "Incorrect username or password!";
 }
 
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,34 +33,26 @@ if(isset($_POST["signin"])){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LaBanca</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="shortcut icon" href="/images/icon.png" type="image/png">
+    <link rel="shortcut icon" href="images/icon.png" type="image/png">
 </head>
 <body>
     <div class="form-container">
+        <?php show_flash() ?>
         <h1>Welcome Back to LaBanca</h1>
         <h2>Signin Form</h2>
         <form action="" method="post">
+            <?php echo csrf_field() ?>
             <label for="username">Username / Email:</label>
-            <input type="text" name="username" id="username" placeholder="joe_doe" required> <br>
+            <input type="text" name="username" id="username" placeholder="joe_doe" autocomplete="username" required> <br>
 
             <label for="password">Password:</label>
-            <input type="password" name="password" id="password" placeholder="********" required> <br>
+            <input type="password" name="password" id="password" placeholder="********" autocomplete="current-password" required> <br>
 
             <input type="submit" value="Sign In" name="signin" id="submit"> Don't have an account? <a href="signup.php">Register here</a>!  <br>
             <br>
             
-            <p id="error">
-            <?php
-            if (isset($error)) {
-                echo $error;
-            }
-            ?>
-            </p>
+            <p id="error" role="alert"><?php echo e($error ?? "") ?></p>
         </form>
     </div>
 </body>
 </html>
-
-<?php
-mysqli_close($conn);
-?>
