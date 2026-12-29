@@ -1,0 +1,4 @@
+# uploaded pictures are only ever pictures: never run anything from this folder
+<FilesMatch "(?i)\.(?!(jpe?g|png)$)[^.]+$">
+    Require all denied
+</FilesMatch>
