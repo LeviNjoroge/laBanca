@@ -1,27 +1,4 @@
-<?php
-session_start();
-$_SESSION['id'] = $_COOKIE['user_id']; // creates a session variable from the user_id cookie
-include("api.php");
-if (empty($_SESSION['id'])) {
-    header("Location: signin.php");
-}
-$user_profile_picture = $_SESSION['profile_picture'];
-
-if(file_exists("profile_picture_images/".$user_profile_picture)){
-    $profile_picture = "profile_picture_images/".$user_profile_picture;
-    }
-    else{
-        $profile_picture= "profile_picture_images/default.jpeg";
-    } 
-
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/styles.css">
-    <link rel="shortcut icon" href="/images/icon.png" type="image/png">
+<?php /* navigation bar; include it at the top of <body>, with the signed-in user in $user */ ?>
     <style>
         body{
             margin: 0;
@@ -36,7 +13,7 @@ if(file_exists("profile_picture_images/".$user_profile_picture)){
             top: 0px;
         }
 
-        #nav-links{
+        .nav-links{
             vertical-align: middle;
             top: 0px;
             margin-right: 5%;
@@ -46,7 +23,7 @@ if(file_exists("profile_picture_images/".$user_profile_picture)){
             text-transform: uppercase;
         }
 
-        #nav-links:active{
+        .nav-links:active{
             border-bottom: 1px solid black;
             color:rgb(145, 145, 145)
         }
@@ -66,16 +43,12 @@ if(file_exists("profile_picture_images/".$user_profile_picture)){
             font-weight: bold;
         }
     </style>
-</head>
-<body>
     <header>
         <nav>
-            <a href="./profile.php" id="nav-profile"><img src="<?php echo $profile_picture?>" id="img_profile_pic"> <?php echo $_SESSION["username"]?> </a>
-            <a href="./index.php" id="nav-links">Home</a>
-            <a href="./transactions.php" id="nav-links">Money Transactions</a>
-            <a href="./contact.php" id="nav-links">Contact Us</a>
-            <a href="./profile.php" id="nav-links">Profile</a>
+            <a href="./profile.php" id="nav-profile"><img src="<?php echo e(profile_picture($user)) ?>" alt="" id="img_profile_pic"> <?php echo e($user["username"]) ?> </a>
+            <a href="./index.php" class="nav-links">Home</a>
+            <a href="./transactions.php" class="nav-links">Money Transactions</a>
+            <a href="./contact.php" class="nav-links">Contact Us</a>
+            <a href="./profile.php" class="nav-links">Profile</a>
         </nav>
     </header>
-</body>
-</html>

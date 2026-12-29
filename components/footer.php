@@ -1,8 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         footer {
@@ -123,8 +118,6 @@
             }
         }
     </style>
-</head>
-<body>
     <footer>
         <div class="footer-content">
             <div class="footer-info">
@@ -138,12 +131,12 @@
                 </span>
             </div>
             
+            <span class="developer-credit">A learning simulation: no real money or bank.</span>
+
             <div class="footer-links">
-                <a href="/contact.php">Support</a>
+                <a href="<?php echo LB_ROOT ?>contact.php">Support</a>
                 <a href="#privacy">Privacy</a>
                 <a href="#terms">Terms</a>
             </div>
         </div>
     </footer>
-</body>
-</html>
