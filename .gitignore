@@ -4,10 +4,12 @@ database.php
 gClientSetup.php
 #ignore credentials
 credentials.php
+#ignore pictures uploaded by users
+profile_picture_images/*_*
 
 USSD/
 vendor/
 
 composer*
 
-will revisit these soon/
+#will revisit these soon
